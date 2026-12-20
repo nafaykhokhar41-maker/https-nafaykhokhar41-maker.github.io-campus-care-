@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusCare | Complaint Resolution Portal</title>
+<style>
+:root{--navy:#10233f;--blue:#315fce;--teal:#13a58a;--bg:#f3f6fb;--ink:#18283f;--muted:#748198;--line:#e4eaf2;--white:#fff;--soft:#edf3ff;--shadow:0 16px 45px #19345b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800;font-size:20px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#315fce,#13a58a);display:grid;place-items:center;color:white;font-size:20px}.topnote{font-size:12px;color:var(--muted)}main{max-width:1180px;margin:0 auto;padding:34px 22px 60px}.hero{text-align:center;padding:40px 10px 32px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--teal)}h1{font-size:clamp(30px,5vw,45px);color:var(--navy);margin:12px 0}.hero p{color:var(--muted);max-width:620px;margin:auto;line-height:1.7}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:10px auto}.choice-card,.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.choice-card{padding:28px;text-align:left;transition:.2s;cursor:pointer}.choice-card:hover{transform:translateY(-3px);border-color:#9cb4ee}.ic{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:25px}.choice-card h2{font-size:20px;color:var(--navy);margin:18px 0 7px}.choice-card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:45px}.link{color:var(--blue);font-weight:800;font-size:13px}.auth{max-width:490px;margin:28px auto;padding:30px}.back{border:0;background:none;color:var(--blue);font-weight:700;padding:0;margin-bottom:22px}.auth h2{margin:6px 0;color:var(--navy);font-size:26px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.tabs{display:flex;background:#f1f4f9;border-radius:11px;padding:4px;margin:20px 0}.tabs button{width:50%;border:0;border-radius:8px;padding:10px;background:transparent;color:var(--muted);font-weight:700}.tabs button.active{background:white;color:var(--blue);box-shadow:0 2px 8px #12213b12}label{display:block;font-size:12px;font-weight:800;margin:15px 0 7px;color:#34445c}input,select,textarea{width:100%;border:1px solid #dce4ef;border-radius:10px;background:#fff;padding:12px 13px;outline:none;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:#7596e8;box-shadow:0 0 0 3px #315fce14}textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:12px 17px;font-weight:800}.btn:hover{filter:brightness(.96)}.btn.teal{background:var(--teal)}.btn.light{background:#edf2fc;color:var(--blue)}.full{width:100%;margin-top:20px}.formhint{background:#f3f7ff;border:1px solid #e1eaff;border-radius:10px;padding:10px 12px;font-size:12px;color:#60718d;margin-top:9px}.hidden{display:none}.layout{display:grid;grid-template-columns:235px 1fr;gap:22px}.sidebar{background:linear-gradient(165deg,#10233f,#1b3d66);border-radius:18px;color:white;padding:23px;min-height:590px}.sidebrand{font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center;margin-bottom:32px}.sidebrand .mark{background:#ffffff20}.sidecaption{font-size:10px;color:#9fb2ce;letter-spacing:1.5px;margin:22px 0 8px}.nav{width:100%;border:0;background:transparent;color:#c7d4e8;text-align:left;padding:12px;border-radius:9px;margin:3px 0;font-size:13px}.nav.active,.nav:hover{background:#ffffff1b;color:#fff}.maincol{min-width:0}.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px}.welcome h2{margin:0;color:var(--navy);font-size:25px}.welcome p{margin:6px 0 0;color:var(--muted);font-size:13px}.userpill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:12px;color:#52627a}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;color:var(--navy);margin-top:8px}.card{padding:22px;margin-bottom:17px}.card h3{margin:0 0 5px;color:var(--navy);font-size:17px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:670px;background:#fff}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}th{background:#f8faff;color:#78869b;font-size:10px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.status{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;background:#fff3d8;color:#946500}.status.progress{background:#eaf1ff;color:#315fce}.status.resolved{background:#e4f7ef;color:#12805f}.status.assigned{background:#f1eaff;color:#7950b5}.gridform{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.wide{grid-column:1/-1}.actionrow{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.notice{padding:11px 13px;background:#edf8f5;border:1px solid #d8f0e8;color:#187b62;border-radius:10px;font-size:12px;margin-top:12px}.danger{background:#fff1f0;color:#a33}.foot{text-align:center;color:#99a4b5;font-size:11px;margin:32px 0 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.sidebrand{margin-bottom:12px}.sidecaption{display:none}.stats{grid-template-columns:repeat(2,1fr)}.choice{max-width:600px}}@media(max-width:560px){.choice{grid-template-columns:1fr}.topnote{display:none}.auth{padding:22px}.gridform{grid-template-columns:1fr}.wide{grid-column:auto}.welcome{align-items:flex-start;flex-direction:column}.hero{padding-top:25px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="mark">✦</div>CampusCare</div><div class="topnote">UNIVERSITY COMPLAINT RESOLUTION PORTAL</div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">YOUR CAMPUS. YOUR VOICE. OUR ACTION.</div><h1>Making campus life better, together.</h1><p>A transparent platform to report university concerns, track progress, and connect every complaint with the right department or support team.</p></div>
+ <div class="choice">
+  <div class="choice-card" onclick="openAuth('student')"><div class="ic">🎓</div><h2>Student Portal</h2><p>Register with your roll number, submit complaints and follow the resolution progress.</p><span class="link">Continue as Student →</span></div>
+  <div class="choice-card" onclick="openAuth('admin')"><div class="ic">🛡️</div><h2>Admin Portal</h2><p>Review student complaints, assign departments or workers, and record solutions.</p><span class="link">Continue as Admin →</span></div>
+ </div><div class="foot">CampusCare Prototype · Demonstration version</div>
+</section>
+<section id="auth" class="card auth hidden"><button class="back" onclick="goHome()">← Back to home</button><div class="eyebrow" id="authEyebrow">STUDENT ACCESS</div><h2 id="authTitle">Welcome to CampusCare</h2><p class="muted" id="authDesc">Create your student account or sign in.</p><div class="tabs"><button id="loginTab" class="active" onclick="setMode('login')">Login</button><button id="registerTab" onclick="setMode('register')">Register new</button></div>
+ <form id="authForm">
+  <div id="nameWrap" class="hidden"><label>Full name</label><input id="fullName" placeholder="Enter your full name"></div>
+  <div id="rollWrap"><label id="identityLabel">University roll number</label><input id="identity" placeholder="25014198-149" autocomplete="username"><div id="identityHint" class="formhint">Your student email will be created as rollnumber@gmail.com (example: 25014198-149@gmail.com).</div></div>
+  <label>Password</label><input id="pass" type="password" placeholder="Enter password" required minlength="6">
+  <div id="confirmWrap" class="hidden"><label>Confirm password</label><input id="confirm" type="password" placeholder="Re-enter password"></div>
+  <button class="btn full" id="authSubmit">Login to portal</button><div id="authMsg"></div>
+ </form><p class="small" style="margin-top:17px">Prototype note: accounts are stored only in this browser for demonstration. Do not use real or reused passwords.</p>
+</section>
+<section id="app" class="hidden"><div class="layout">
+ <aside class="sidebar"><div class="sidebrand"><div class="mark">✦</div>CampusCare</div><div id="sideRole" class="sidecaption">STUDENT WORKSPACE</div><button class="nav active" data-page="dashboard" onclick="page('dashboard',this)">▦ &nbsp; Dashboard</button><button class="nav" data-page="list" onclick="page('list',this)">▤ &nbsp; <span id="listLabel">My complaints</span></button><button class="nav" id="submitNav" data-page="submit" onclick="page('submit',this)">＋ &nbsp; Submit complaint</button><button class="nav" onclick="logout()">↪ &nbsp; Sign out</button></aside>
+ <div class="maincol"><div class="welcome"><div><h2 id="dashTitle">Dashboard</h2><p id="dashSub">Monitor your complaint activity.</p></div><div class="userpill" id="userPill">Account</div></div>
+ <div id="dashboardPage"><div class="stats"><div class="stat"><span>Total complaints</span><strong id="statTotal">0</strong></div><div class="stat"><span>Pending</span><strong id="statPending">0</strong></div><div class="stat"><span>In progress</span><strong id="statProgress">0</strong></div><div class="stat"><span>Resolved</span><strong id="statResolved">0</strong></div></div><div class="card"><div class="cardhead"><div><h3>Recent complaints</h3><div class="small">Latest submitted requests and their status</div></div><button class="btn light" onclick="page('list')">View all</button></div><div id="recentTable"></div></div></div>
+ <div id="listPage" class="hidden"><div class="card"><div class="cardhead"><div><h3 id="listTitle">My complaints</h3><div class="small">Complaint history and resolution details</div></div><button id="listNewBtn" class="btn" onclick="page('submit')">＋ New complaint</button></div><div id="allTable"></div></div></div>
+ <div id="submitPage" class="hidden"><div class="card"><h3>Submit a new complaint</h3><p class="muted">Describe the issue clearly. The admin team will review and route it to the relevant department or support worker.</p><form id="complaintForm" class="gridform">
+ <div class="wide"><label>Complaint title</label><input id="cTitle" required placeholder="e.g. Classroom projector is not working"></div>
+ <div><label>Category</label><select id="cCategory"><option>Facilities & Maintenance</option><option>Academic / Examination</option><option>IT Support</option><option>Cleanliness</option><option>Transport</option><option>Other</option></select></div>
+ <div><label>Location / building</label><input id="cLocation" placeholder="e.g. Block A, Room 12"></div>
+ <div class="wide"><label>Complaint details</label><textarea id="cDetails" required placeholder="Explain what happened and what support is needed..."></textarea></div>
+ <div class="wide"><button class="btn teal">Submit complaint</button><div id="submitMsg"></div></div></form></div></div>
+ <div id="managePage" class="hidden"><div class="card"><h3>Complaint assignment & resolution</h3><p class="muted">Select a complaint to assign it to a department or worker and update its progress.</p><div id="manageTable"></div></div><div id="editBox" class="card hidden"><h3 id="editHeading">Manage complaint</h3><form id="manageForm" class="gridform"><input id="editId" type="hidden"><div><label>Assign department</label><select id="assignDept"><option>Facilities & Maintenance</option><option>IT Department</option><option>Examination Office</option><option>Student Affairs</option><option>Transport Department</option><option>Administration</option></select></div><div><label>Assign worker / labour (name)</label><input id="assignWorker" placeholder="e.g. Maintenance Team / Ali"></div><div><label>Complaint status</label><select id="editStatus"><option>Pending</option><option>Assigned</option><option>In Progress</option><option>Resolved</option></select></div><div class="wide"><label>Action taken / proposed solution</label><textarea id="editSolution" placeholder="Describe the assigned task or solution provided to the student..."></textarea></div><div class="wide"><button class="btn teal">Save assignment & update</button><button type="button" class="btn light" onclick="editBox.classList.add('hidden')">Cancel</button></div></form></div></div>
+ </div></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://sklskdrwbjoqkfnghafo.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_62kcXX5rtKUg_byNrEuhhg_OMbIv6IL";
+const supabaseClient =
+  (SUPABASE_URL.startsWith("https://") &&
+   SUPABASE_ANON_KEY.startsWith("sb_publishable_"))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+const $=id=>document.getElementById(id);
+const home=$('home'), auth=$('auth'), app=$('app'), editBox=$('editBox');
+let role='student', mode='login', current=null, profile=null, complaints=[], realtimeChannel=null;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function configReady(){return !!supabaseClient}
+function showMsg(id,msg,isError=false){$(id).innerHTML='<div class="notice '+(isError?'danger':'')+'">'+esc(msg)+'</div>'}
+function openAuth(r){
+ role=r;home.classList.add('hidden');auth.classList.remove('hidden');app.classList.add('hidden');
+ $('authEyebrow').textContent=r==='student'?'STUDENT ACCESS':'ADMIN ACCESS';
+ $('authTitle').textContent=r==='student'?'Welcome, student':'Welcome, administrator';
+ $('authDesc').textContent=r==='student'?'Use your university roll number to create an account or sign in.':'Use your administrator email address to create an account or sign in.';
+ $('identityLabel').textContent=r==='student'?'University roll number':'Admin email address';
+ $('identity').placeholder=r==='student'?'25014198-149':'admin@university.edu';
+ $('identityHint').textContent=r==='student'?'Enter your roll number only. The login email is generated as rollnumber@gmail.com.':'Use your real administrator email address. New admin accounts require approval before admin features are enabled.';
+ setMode('login');
+ if(!configReady()) showMsg('authMsg','Add your Supabase Project URL and anon key in index.html before using registration/login.',true);
+}
+function setMode(m){
+ mode=m;$('loginTab').classList.toggle('active',m==='login');$('registerTab').classList.toggle('active',m==='register');
+ $('nameWrap').classList.toggle('hidden',m!=='register');$('confirmWrap').classList.toggle('hidden',m!=='register');
+ $('authSubmit').textContent=m==='login'?'Login to portal':'Create account';$('authMsg').innerHTML='';
+}
+function goHome(){auth.classList.add('hidden');home.classList.remove('hidden')}
+function getLoginEmail(){
+ let v=$('identity').value.trim().toLowerCase();
+ if(role==='student'){
+   v=v.replace(/@gmail\.com$/,'');
+   if(!/^[a-z0-9-]{5,25}$/.test(v)) throw new Error('Enter a valid roll number, for example 25014198-149.');
+   return v+'@gmail.com';
+ }
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Error('Enter a valid administrator email address.');
+ return v;
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!configReady()){showMsg('authMsg','Supabase is not configured yet. Add your project URL and anon key first.',true);return}
+ $('authSubmit').disabled=true;$('authSubmit').textContent='Please wait...';
+ try{
+  const email=getLoginEmail(), password=$('pass').value;
+  if(mode==='register'){
+   const name=$('fullName').value.trim();
+   if(!name) throw new Error('Please enter your full name.');
+   if(password.length<8) throw new Error('Use a password with at least 8 characters.');
+   if(password!==$('confirm').value) throw new Error('Passwords do not match.');
+   const metadata={full_name:name,roll_number:role==='student'?email.split('@')[0]:null};
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:metadata}});
+   if(error) throw error;
+   if(!data.session){
+     showMsg('authMsg','Account created. Check the email inbox to confirm your account, then log in. For roll-number demo emails, turn off email confirmation in Supabase Auth settings.');
+     return;
+   }
+   await loadProfileAndLaunch(data.user);
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await loadProfileAndLaunch(data.user);
+  }
+ }catch(err){showMsg('authMsg',err.message||'Something went wrong.',true)}
+ finally{$('authSubmit').disabled=false;$('authSubmit').textContent=mode==='login'?'Login to portal':'Create account'}
+});
+async function loadProfileAndLaunch(user){
+ const {data,error}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single();
+ if(error) throw new Error('Could not load your profile. Run the supplied SQL setup in Supabase. '+error.message);
+ if(data.role!==role){
+   await supabaseClient.auth.signOut();
+   throw new Error(role==='admin'?'This account is not approved as an administrator yet. Ask the project owner to approve its role.':'This account is registered as an administrator. Please use the Admin Portal.');
+ }
+ current=user;profile=data;await launch();
+}
+async function launch(){
+ auth.classList.add('hidden');app.classList.remove('hidden');
+ $('sideRole').textContent=role==='admin'?'ADMIN WORKSPACE':'STUDENT WORKSPACE';
+ $('listLabel').textContent=role==='admin'?'All complaints':'My complaints';
+ $('listTitle').textContent=role==='admin'?'All student complaints':'My complaints';
+ $('dashTitle').textContent=role==='admin'?'Admin dashboard':'Student dashboard';
+ $('dashSub').textContent=role==='admin'?'Review, assign and resolve student complaints.':'Submit concerns and follow their progress.';
+ $('userPill').textContent=(profile.full_name||current.email)+' · '+(role==='admin'?'Admin':'Student');
+ $('submitNav').classList.toggle('hidden',role==='admin');$('listNewBtn').classList.toggle('hidden',role==='admin');
+ page('dashboard');await loadComplaints();subscribeRealtime();
+}
+function logout(){if(realtimeChannel)supabaseClient.removeChannel(realtimeChannel);realtimeChannel=null;supabaseClient.auth.signOut();current=null;profile=null;app.classList.add('hidden');home.classList.remove('hidden');$('pass').value=''}
+function page(p,el){
+ ['dashboardPage','listPage','submitPage','managePage'].forEach(x=>$(x).classList.add('hidden'));
+ const id={dashboard:'dashboardPage',list:'listPage',submit:'submitPage',manage:'managePage'}[p];$(id).classList.remove('hidden');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(el)el.classList.add('active');else{const n=document.querySelector('[data-page="'+p+'"]');if(n)n.classList.add('active')}
+ if(p==='list')render();if(p==='manage')renderManage();
+}
+function pill(s){return '<span class="status '+(s==='Resolved'?'resolved':s==='In Progress'?'progress':s==='Assigned'?'assigned':'')+'">'+esc(s)+'</span>'}
+function visible(){return role==='admin'?complaints:complaints.filter(c=>c.user_id===current.id)}
+function table(rows,admin=false){
+ if(!rows.length)return '<div class="empty">No complaints found yet.</div>';
+ return '<div class="tablewrap"><table><thead><tr><th>ID</th>'+(admin?'<th>Student</th>':'')+'<th>Complaint</th><th>Category</th><th>Assigned to</th><th>Status</th>'+(admin?'<th>Action</th>':'')+'</tr></thead><tbody>'+
+ rows.map(c=>'<tr><td><b>'+esc(c.complaint_code)+'</b></td>'+(admin?'<td>'+esc(c.student_name||'Student')+'<br><span class="small">'+esc(c.student_email||'')+'</span></td>':'')+
+ '<td>'+esc(c.title)+'<br><span class="small">'+esc(c.location||'')+'</span></td><td>'+esc(c.category)+'</td><td>'+esc(c.assigned_worker||c.department||'Not assigned')+'</td><td>'+pill(c.status)+'</td>'+
+ (admin?'<td><button class="btn light" onclick="editComplaint(\''+esc(c.id)+'\')">Manage</button></td>':'')+'</tr>').join('')+'</tbody></table></div>';
+}
+async function loadComplaints(){
+ let query=supabaseClient.from('complaints').select('*').order('created_at',{ascending:false});
+ if(role==='student')query=query.eq('user_id',current.id);
+ const {data,error}=await query;
+ if(error){console.error(error);return}
+ complaints=data||[];render();if(role==='admin')renderManage();
+}
+function render(){
+ const rows=visible();$('statTotal').textContent=rows.length;
+ $('statPending').textContent=rows.filter(c=>c.status==='Pending').length;
+ $('statProgress').textContent=rows.filter(c=>c.status==='In Progress'||c.status==='Assigned').length;
+ $('statResolved').textContent=rows.filter(c=>c.status==='Resolved').length;
+ $('recentTable').innerHTML=table(rows.slice(0,5),role==='admin');$('allTable').innerHTML=table(rows,role==='admin');
+}
+function subscribeRealtime(){
+ if(realtimeChannel)supabaseClient.removeChannel(realtimeChannel);
+ realtimeChannel=supabaseClient.channel('campuscare-complaints-'+current.id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'complaints'},()=>loadComplaints())
+  .subscribe();
+}
+$('complaintForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=e.submitter;button.disabled=true;button.textContent='Submitting...';
+ try{
+  const code='CC-'+Date.now().toString().slice(-8);
+  const payload={complaint_code:code,user_id:current.id,student_email:current.email,student_name:profile.full_name,
+   title:$('cTitle').value.trim(),category:$('cCategory').value,location:$('cLocation').value.trim(),
+   details:$('cDetails').value.trim(),status:'Pending'};
+  const {error}=await supabaseClient.from('complaints').insert(payload);if(error)throw error;
+  $('complaintForm').reset();showMsg('submitMsg','Complaint submitted successfully. Tracking ID: '+code+'. It will now appear in the administrator dashboard.');
+  await loadComplaints();page('list');
+ }catch(err){showMsg('submitMsg',err.message||'Could not submit complaint.',true)}
+ finally{button.disabled=false;button.textContent='Submit complaint'}
+});
+function renderManage(){$('manageTable').innerHTML=table(complaints,true)}function editComplaint(id){
+ const c=complaints.find(x=>x.id===id);
+
+ if(!c){
+  alert("Complaint not found!");
+  return;
+ }
+
+ page('manage');
+
+ const box=document.getElementById('editBox');
+
+ document.getElementById('editId').value=id;
+ document.getElementById('editHeading').textContent='Manage '+c.complaint_code;
+ document.getElementById('assignDept').value=c.department||'Facilities & Maintenance';
+ document.getElementById('assignWorker').value=c.assigned_worker||'';
+ document.getElementById('editStatus').value=c.status||'Pending';
+ document.getElementById('editSolution').value=c.solution||'';
+
+ box.classList.remove('hidden');
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.editComplaint=editComplaint;
+$('manageForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=e.submitter;button.disabled=true;
+ try{
+  const id=$('editId').value;
+  const update={department:$('assignDept').value,assigned_worker:$('assignWorker').value.trim(),status:$('editStatus').value,solution:$('editSolution').value.trim()};
+  const {error}=await supabaseClient.from('complaints').update(update).eq('id',id);if(error)throw error;
+  $('editBox').classList.add('hidden');await loadComplaints();showMsg('manageTable','Assignment and complaint status saved.');
+ }catch(err){alert('Could not save update: '+err.message)}
+ finally{button.disabled=false}
+});
+if(!configReady())console.warn('CampusCare: configure SUPABASE_URL and SUPABASE_ANON_KEY in index.html.');
+</script></body></html>
